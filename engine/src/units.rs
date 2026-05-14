@@ -23,6 +23,7 @@ pub fn parse_bytes(input: &str) -> Result<u64> {
 }
 
 pub fn format_bytes(bytes: u64) -> String {
+    const KIB: f64 = 1024.0;
     const MIB: f64 = 1024.0 * 1024.0;
     const GIB: f64 = MIB * 1024.0;
     let value = bytes as f64;
@@ -30,6 +31,8 @@ pub fn format_bytes(bytes: u64) -> String {
         format!("{:.2} GiB", value / GIB)
     } else if value >= MIB {
         format!("{:.2} MiB", value / MIB)
+    } else if value >= KIB {
+        format!("{:.2} KiB", value / KIB)
     } else {
         format!("{bytes} B")
     }
@@ -54,5 +57,8 @@ mod tests {
     #[test]
     fn formats_large_values() {
         assert_eq!(format_bytes(1_048_576), "1.00 MiB");
+        assert_eq!(format_bytes(838_690), "819.03 KiB");
+        assert_eq!(format_bytes(614_198), "599.80 KiB");
+        assert_eq!(format_bytes(512), "512 B");
     }
 }

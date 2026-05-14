@@ -21,6 +21,23 @@ pub struct RawPages {
 pub struct RawPage {
     pub url: String,
     pub html: String,
+    #[serde(default)]
+    pub structured: Option<RawPageStructured>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RawPageStructured {
+    #[serde(default)]
+    pub extensions: Vec<RawExtensionInfo>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RawExtensionInfo {
+    pub id: String,
+    #[serde(default)]
+    pub name: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

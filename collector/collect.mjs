@@ -75,9 +75,43 @@ async function capturePage(context, url) {
     .catch(() => undefined);
 
   const structured = await page
-    .evaluate(() => {
+    .evaluate(async (currentUrl) => {
       const keys = Object.keys(window).filter((key) => /quota|service|extension/i.test(key));
-      return { windowKeys: keys };
+      const extensions = currentUrl.includes('extensions') ? await readExtensions() : [];
+      return { windowKeys: keys, extensions };
+
+      async function readExtensions() {
+        const chromeApi = globalThis.chrome;
+        if (!chromeApi) return [];
+
+        for (const read of [readFromManagement, readFromDeveloperPrivate]) {
+          try {
+            const records = await read(chromeApi);
+            if (Array.isArray(records) && records.length > 0) {
+              return records
+                .map((record) => ({
+                  id: record.id,
+                  name: record.name ?? record.manifest?.name ?? record.shortName,
+                }))
+                .filter((record) => record.id);
+            }
+          } catch {
+            // Internal browser pages expose different APIs across Edge versions.
+          }
+        }
+
+        return [];
+      }
+
+      function readFromManagement(chromeApi) {
+        if (!chromeApi.management?.getAll) return Promise.resolve([]);
+        return new Promise((resolve) => chromeApi.management.getAll(resolve));
+      }
+
+      function readFromDeveloperPrivate(chromeApi) {
+        if (!chromeApi.developerPrivate?.getExtensionsInfo) return Promise.resolve([]);
+        return new Promise((resolve) => chromeApi.developerPrivate.getExtensionsInfo(resolve));
+      }
     })
     .catch((error) => ({ error: String(error) }));
 

@@ -61,7 +61,11 @@ pub fn analyze(parsed: &ParsedSnapshot, top_n: usize, config: AnalysisConfig) ->
         .collect();
 
     AnalysisReport {
-        total_usage_bytes: parsed.quota_records.iter().map(|record| record.usage_bytes).sum(),
+        total_usage_bytes: parsed
+            .quota_records
+            .iter()
+            .map(|record| record.usage_bytes)
+            .sum(),
         top_consumers,
         orphaned_storage,
         bloat_risks,

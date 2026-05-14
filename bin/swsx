@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROFILE=""
+PROFILE="$HOME/Library/Application Support/Microsoft Edge"
 OUT_DIR="$ROOT_DIR/out"
 TOP="10"
 THRESHOLD="500 MiB"
@@ -11,10 +11,10 @@ DRY_RUN="0"
 
 usage() {
   cat <<'USAGE'
-Usage: bin/swsx --profile <path> [options]
+Usage: bin/swsx [options]
 
 Options:
-  --profile <path>      Edge User Data directory for collection
+  --profile <path>      Edge User Data directory (default: $HOME/Library/Application Support/Microsoft Edge)
   --out <dir>           Output directory, default ./out
   --top <n>             Number of top consumers, default 10
   --threshold <value>   Bloat threshold, default "500 MiB"
@@ -37,10 +37,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ "$SKIP_COLLECT" != "1" && -z "$PROFILE" ]]; then
-  echo "Missing required --profile <path>" >&2
-  exit 2
-fi
+# PROFILE has a default value, so no validation needed
 
 mkdir -p "$OUT_DIR"
 

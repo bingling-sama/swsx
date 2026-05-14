@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-05-14T00:00:00.000Z",
+  "browser": "edge",
+  "pages": {
+    "quotaInternals": {
+      "url": "edge://quota-internals",
+      "html": "<html><body><table id=\"quota\"><tr><th>Storage Key</th><th>Usage</th><th>CacheStorage</th></tr><tr><td>https://example.com</td><td>640 MiB</td><td>600 MiB</td></tr><tr><td>https://orphan.test</td><td>12 MiB</td><td>1 MiB</td></tr><tr><td>chrome-extension://abc123def456</td><td>42 MiB</td><td>40 MiB</td></tr><tr><td>chrome-extension://missing999</td><td>18 MiB</td><td>18 MiB</td></tr></table></body></html>"
+    },
+    "serviceWorkerInternals": {
+      "url": "edge://serviceworker-internals",
+      "html": "<html><body><div class=\"serviceworker\"><span class=\"scope\">https://example.com/app/</span><span class=\"status\">activated</span></div><div class=\"serviceworker\"><span class=\"scope\">chrome-extension://abc123def456/background.js</span><span class=\"status\">activated</span></div></body></html>"
+    },
+    "extensions": {
+      "url": "edge://extensions",
+      "html": "<html><body><extensions-item id=\"abc123def456\"><span id=\"name\">Sample Extension</span></extensions-item></body></html>"
+    }
+  }
+}

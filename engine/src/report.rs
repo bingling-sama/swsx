@@ -5,7 +5,7 @@ use comfy_table::{presets::UTF8_FULL, Cell, Table};
 
 pub fn render_report(parsed: &ParsedSnapshot, report: &AnalysisReport) -> String {
     let mut output = String::new();
-    output.push_str("SW-Quota-Analyzer Report\n");
+    output.push_str("SWSX Report\n");
     output.push_str("========================\n\n");
     output.push_str(&format!(
         "Parsed: {} quota records, {} service workers, {} extensions\n",

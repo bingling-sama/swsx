@@ -1,5 +1,5 @@
 [package]
-name = "sw-quota-analyzer-engine"
+name = "swsx-engine"
 version = "0.1.0"
 edition = "2021"
 

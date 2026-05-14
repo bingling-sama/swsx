@@ -1,11 +1,11 @@
 use anyhow::Result;
 use clap::Parser;
 use std::fs;
-use sw_quota_analyzer_engine::analysis::{analyze, AnalysisConfig};
-use sw_quota_analyzer_engine::model::RawSnapshot;
-use sw_quota_analyzer_engine::parser::parse_snapshot;
-use sw_quota_analyzer_engine::report::render_report;
-use sw_quota_analyzer_engine::units::parse_bytes;
+use swsx_engine::analysis::{analyze, AnalysisConfig};
+use swsx_engine::model::RawSnapshot;
+use swsx_engine::parser::parse_snapshot;
+use swsx_engine::report::render_report;
+use swsx_engine::units::parse_bytes;
 
 #[derive(Debug, Parser)]
 struct Args {

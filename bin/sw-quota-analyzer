@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PROFILE=""
+OUT_DIR="$ROOT_DIR/out"
+TOP="10"
+THRESHOLD="500 MiB"
+SKIP_COLLECT="0"
+DRY_RUN="0"
+
+usage() {
+  cat <<'USAGE'
+Usage: bin/sw-quota-analyzer --profile <path> [options]
+
+Options:
+  --profile <path>      Edge User Data directory for collection
+  --out <dir>           Output directory, default ./out
+  --top <n>             Number of top consumers, default 10
+  --threshold <value>   Bloat threshold, default "500 MiB"
+  --skip-collect        Analyze an existing raw.json
+  --dry-run             Validate collector launch arguments only
+  --help                Show this help
+USAGE
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --profile) PROFILE="$2"; shift 2 ;;
+    --out) OUT_DIR="$2"; shift 2 ;;
+    --top) TOP="$2"; shift 2 ;;
+    --threshold) THRESHOLD="$2"; shift 2 ;;
+    --skip-collect) SKIP_COLLECT="1"; shift ;;
+    --dry-run) DRY_RUN="1"; shift ;;
+    --help) usage; exit 0 ;;
+    *) echo "Unknown argument: $1" >&2; usage; exit 2 ;;
+  esac
+done
+
+if [[ "$SKIP_COLLECT" != "1" && -z "$PROFILE" ]]; then
+  echo "Missing required --profile <path>" >&2
+  exit 2
+fi
+
+mkdir -p "$OUT_DIR"
+
+if [[ "$SKIP_COLLECT" != "1" ]]; then
+  if pgrep -if "Microsoft Edge|msedge" >/dev/null 2>&1; then
+    echo "Microsoft Edge appears to be running. Close Edge before analyzing this profile." >&2
+    exit 3
+  fi
+
+  COLLECT_ARGS=(--profile "$PROFILE" --out "$OUT_DIR")
+  if [[ "$DRY_RUN" == "1" ]]; then
+    COLLECT_ARGS+=(--dry-run)
+  fi
+  node "$ROOT_DIR/collector/collect.mjs" "${COLLECT_ARGS[@]}"
+fi
+
+if [[ "$DRY_RUN" == "1" ]]; then
+  exit 0
+fi
+
+cargo run --manifest-path "$ROOT_DIR/engine/Cargo.toml" -- \
+  --input "$OUT_DIR/raw.json" \
+  --top "$TOP" \
+  --threshold "$THRESHOLD"

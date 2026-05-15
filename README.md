@@ -3,6 +3,10 @@
 Read-only MVP for analyzing Microsoft Edge storage quota and Service Worker
 snapshots.
 
+## ‼️Warn
+
+Using this tool may cause your Edge profile and account LOGOUT. You may need to login and sync again after analyze.
+
 ## Setup
 
 ```bash

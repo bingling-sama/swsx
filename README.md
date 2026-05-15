@@ -40,8 +40,8 @@ Chrome DevTools Protocol commands. Cleanup output is guidance only.
 
 主入口脚本为 `bin/swsx`（可直接执行）。脚本行为要点：
 
-- 会在开始采集前检查 Microsoft Edge 是否在运行；若检测到正在运行会退出并提示先关闭浏览器。 
-- 默认 profile 为 `$HOME/Library/Application Support/Microsoft Edge`，输出目录默认 `./out`。 
+- 会在开始采集前检查 Microsoft Edge 是否在运行；若检测到正在运行会退出并提示先关闭浏览器。
+- 默认 profile 为 `$HOME/Library/Application Support/Microsoft Edge`，输出目录默认 `./out`。
 - 支持参数 `--profile`、`--out`、`--top`、`--threshold`、`--skip-collect`、`--dry-run`。
 - 当未使用 `--skip-collect` 时，脚本会调用采集器 `node collector/collect.mjs` 进行数据抓取；采集完成后用 `cargo run` 启动 `engine` 进行分析并打印报告。
 
@@ -71,7 +71,6 @@ Dry-run 校验采集器启动参数：
 bin/swsx --dry-run
 ```
 
-
 ## 示例输出
 
 1) 原始快照（采集器写入 `out/raw.json`，下面为裁剪后的示例片段）:
@@ -93,7 +92,7 @@ bin/swsx --dry-run
 
 1) 分析报告（实际运行输出，基于 fixtures/raw.json）:
 
-```
+```txt
 SWSX Report
 ========================
 
